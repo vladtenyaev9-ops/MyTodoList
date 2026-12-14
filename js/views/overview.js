@@ -15,21 +15,18 @@ import { openTaskModal, openEventModal } from "./modal.js";
 const $ = selector => document.querySelector(selector);
 const DAY_NAMES = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
-// день, выбранный в блоке "Неделя"
 let selectedDate = getTodayStr();
 
 $(".ov-add-event").addEventListener("click", () => openEventModal(selectedDate));
 
 const priorityKey = task => (task.priority || "middle").toLowerCase();
 
-// ---------- статистика ----------
 const setStat = (name, value, note) => {
   const card = $(`[data-stat="${name}"]`);
   card.querySelector(".ov-stat-value").textContent = value;
   card.querySelector(".ov-stat-note").textContent = note;
 };
 
-// ---------- что происходит в день: события + дедлайны ----------
 const getDayItems = date => {
   const items = [];
 
@@ -56,11 +53,9 @@ const getDayItems = date => {
       }),
     );
 
-  // без времени уходят в конец
   return items.sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
 };
 
-// ---------- блок "Сегодня" ----------
 const dueLabel = task => {
   if (!task.dueDate) return "";
   if (task.dueDate === selectedDate) {
@@ -114,7 +109,6 @@ const renderToday = () => {
   planned.forEach(task => list.append(createTodayRow(task)));
 };
 
-// ---------- блок "В процессе" ----------
 const createProgressCard = task => {
   const card = el("div", `ov-progress is-${priorityKey(task)}`);
 
@@ -160,7 +154,6 @@ const renderProgress = () => {
   inProgress.forEach(task => list.append(createProgressCard(task)));
 };
 
-// ---------- блок "События" ----------
 const createNowLine = time => el("div", "ov-now", time);
 
 const createEventRow = (item, isPast) => {
@@ -194,7 +187,7 @@ const renderEvents = () => {
   }
 
   const isToday = selectedDate === getTodayStr();
-  const now = new Date().toTimeString().slice(0, 5); // "14:05"
+  const now = new Date().toTimeString().slice(0, 5); 
   let nowDrawn = !isToday;
 
   items.forEach(item => {
@@ -205,16 +198,15 @@ const renderEvents = () => {
     list.append(createEventRow(item, isToday && item.time && item.time <= now));
   });
 
-  if (!nowDrawn) list.append(createNowLine(now)); // все события уже прошли
+  if (!nowDrawn) list.append(createNowLine(now)); 
 };
 
-// ---------- блок "Неделя" ----------
 const renderWeek = () => {
   const box = $(".ov-week");
   box.innerHTML = "";
 
   const now = new Date();
-  const offset = (now.getDay() + 6) % 7; // дней с понедельника
+  const offset = (now.getDay() + 6) % 7;
 
   DAY_NAMES.forEach((name, i) => {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset + i);
@@ -233,7 +225,6 @@ const renderWeek = () => {
   });
 };
 
-// ---------- главная функция ----------
 export const renderOverview = () => {
   const today = getTodayStr();
   const plannedToday = getPlannedFor(today);
