@@ -18,10 +18,10 @@ const cleanTask = t => {
     dueTime: str(t.dueTime),
     plannedDate: str(t.plannedDate),
     plannedTime: str(t.plannedTime),
-    estimate: num(t.estimate), // сколько минут займёт
+    estimate: num(t.estimate), 
     repeat: REPEATS.includes(t.repeat) ? t.repeat : "none",
-    spawned: Boolean(t.spawned), // следующая копия уже создана
-    spentMinutes: num(t.spentMinutes), // для таймера фокуса
+    spawned: Boolean(t.spawned), 
+    spentMinutes: num(t.spentMinutes), 
     completedAt: str(t.completedAt),
     createdAt: str(t.createdAt),
   };
@@ -37,7 +37,7 @@ const cleanEvent = e => ({
   repeat: REPEATS.includes(e.repeat) ? e.repeat : "none",
 });
 
-// превращает что угодно в безопасный массив
+
 const toList = (value, clean) =>
   Array.isArray(value)
     ? value.filter(x => x && typeof x === "object").map(clean)
@@ -55,7 +55,7 @@ export const tasks = load("tasks", cleanTask);
 export const deletedTasks = load("deletedTasks", cleanTask);
 export const events = load("events", cleanEvent);
 
-// ---- синхронизация ----
+
 let syncHook = () => {};
 export const setSyncHook = fn => {
   syncHook = fn;
@@ -70,7 +70,7 @@ export const getUpdatedAt = () => Number(localStorage.getItem("updatedAt")) || 0
 
 export const getAll = () => ({ tasks, deletedTasks, events });
 
-// подменить содержимое массивов (они общие для всех файлов, поэтому меняем "на месте")
+
 export const replaceAll = (data, updatedAt) => {
   const safe = data && typeof data === "object" ? data : {};
 
@@ -84,7 +84,7 @@ export const replaceAll = (data, updatedAt) => {
   localStorage.setItem("updatedAt", String(Number(updatedAt) || 0));
 };
 
-// ---- сохранение ----
+
 export const saveTasks = () => {
   localStorage.setItem("tasks", JSON.stringify(tasks));
   touch();
