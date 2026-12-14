@@ -49,7 +49,6 @@ const addTask = taskObj => {
     </div>
   `;
 
-  // пользовательский текст только через textContent (защита от XSS)
   card.querySelector(".task-priority").textContent = taskObj.priority;
   card.querySelector(".task-title").textContent = taskObj.title;
   card.querySelector(".task-description").textContent = taskObj.description;
