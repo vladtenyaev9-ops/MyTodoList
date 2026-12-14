@@ -1,5 +1,4 @@
-// Раскладывает пересекающиеся блоки по "дорожкам", чтобы они стояли рядом.
-// blocks: [{ start, end }] в минутах. Каждому блоку добавляются lane и lanes.
+
 export const assignLanes = blocks => {
   const sorted = [...blocks].sort((a, b) => a.start - b.start || b.end - a.end);
 
