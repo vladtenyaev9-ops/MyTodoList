@@ -3,14 +3,13 @@ const CACHE = "todo-cache";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 
-// сначала сеть (всегда свежая версия), нет интернета: берём из памяти
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
 
   const url = new URL(e.request.url);
   const ours = url.origin === self.location.origin;
   const firebaseScripts = url.hostname === "www.gstatic.com";
-  if (!ours && !firebaseScripts) return; // запросы к базе не кэшируем
+  if (!ours && !firebaseScripts) return; 
 
   e.respondWith(
     fetch(e.request)
