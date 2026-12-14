@@ -15,7 +15,6 @@
   min-width: 0;
 }
 
-/* шапка месяца */
 .cal-head {
   display: flex;
   align-items: center;
@@ -207,7 +206,7 @@
   text-decoration: line-through;
 }
 
-/* цвета приоритета (блоки и чипы) */
+/* цвета приоритета */
 .p-high {
   background: #fdeceb;
 }
