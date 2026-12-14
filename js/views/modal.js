@@ -5,14 +5,12 @@ import { getTodayStr } from "../selectors.js";
 import { REPEAT_OPTIONS } from "../recurrence.js";
 import { renderAll } from "../app.js";
 
-// список "повтор" (значения берутся из констант, не от пользователя)
 const repeatSelect = className => `
   <select class="${className}">
     ${REPEAT_OPTIONS.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
   </select>
 `;
 
-// общий каркас: оверлей, закрытие по фону, Escape и кнопке Cancel
 const openOverlay = html => {
   const overlay = document.createElement("div");
   overlay.className = "modal-overlay";
@@ -36,7 +34,6 @@ const openOverlay = html => {
   return { overlay, close };
 };
 
-// переключатель Task / Event (только при создании)
 const switchHtml = active => `
   <div class="modal-switch">
     <button type="button" class="switch-btn ${active === "task" ? "active" : ""}" data-type="task">Task</button>
@@ -55,7 +52,6 @@ const wireSwitch = (overlay, close, active, preset) => {
   });
 };
 
-// id - редактирование, preset { date, time } - значения для новой задачи
 export const openTaskModal = (id, preset = {}) => {
   const currentTask = id ? tasks.find(t => t.id === id) : null;
   const isEdit = Boolean(currentTask);
@@ -112,7 +108,7 @@ export const openTaskModal = (id, preset = {}) => {
     estimateInput.value = currentTask.estimate || "";
     repeatInput.value = currentTask.repeat || "none";
   } else {
-    plannedInput.value = preset.date || getTodayStr(); // по умолчанию "на сегодня"
+    plannedInput.value = preset.date || getTodayStr(); 
     plannedTimeInput.value = preset.time || "";
   }
 
@@ -145,7 +141,6 @@ export const openTaskModal = (id, preset = {}) => {
   });
 };
 
-// arg: строка с датой (как раньше) или { id, date, time }
 export const openEventModal = (arg = {}) => {
   const opts = typeof arg === "string" ? { date: arg } : arg || {};
   const current = opts.id ? events.find(e => e.id === opts.id) : null;
