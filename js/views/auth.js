@@ -10,7 +10,7 @@ const ERRORS = {
 export const initAuth = () => {
   const overlay = document.createElement("div");
   overlay.className = "auth-overlay";
-  overlay.hidden = true; // покажем, только если не выполнен вход
+  overlay.hidden = true; 
   overlay.innerHTML = `
     <form class="auth-card">
       <h2>Task manager</h2>
@@ -30,7 +30,6 @@ export const initAuth = () => {
   const error = overlay.querySelector(".auth-error");
   const button = overlay.querySelector(".auth-btn");
 
-  // кнопка "Выйти" рядом с Create
   const logoutBtn = document.createElement("button");
   logoutBtn.type = "button";
   logoutBtn.className = "logout-btn";
