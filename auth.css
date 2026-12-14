@@ -33,7 +33,7 @@
   padding: 12px;
   border: 1px solid #ddd;
   border-radius: 10px;
-  font-size: 16px; /* 16px, иначе iPhone приближает экран при вводе */
+  font-size: 16px; 
 }
 .auth-error {
   min-height: 18px;
