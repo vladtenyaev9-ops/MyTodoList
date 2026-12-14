@@ -49,8 +49,6 @@ export const updateTask = (id, changes) => {
   saveTasks();
 };
 
-// Повторяющаяся задача: когда её выполнили, создаём копию на следующую дату.
-// Так все остальные части приложения продолжают работать с обычными задачами.
 const spawnNext = task => {
   if (!task.repeat || task.repeat === "none" || task.spawned) return;
 
@@ -58,7 +56,7 @@ const spawnNext = task => {
   const base = task.plannedDate || task.dueDate || today;
 
   let next = nextOccurrence(task.repeat, base);
-  while (next <= today) next = nextOccurrence(task.repeat, next); // не создаём задачи в прошлом
+  while (next <= today) next = nextOccurrence(task.repeat, next); 
 
   const shift = diffDays(base, next);
   tasks.push({
@@ -72,7 +70,7 @@ const spawnNext = task => {
     plannedDate: next,
     dueDate: task.dueDate ? addDays(task.dueDate, shift) : "",
   });
-  task.spawned = true; // повторное "выполнено" после reopen копию не дублирует
+  task.spawned = true; 
 };
 
 export const changeTodoStatus = (id, status) => {
