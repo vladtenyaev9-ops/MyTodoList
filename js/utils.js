@@ -18,7 +18,7 @@ const getPriority = task =>
 const getDueTime = task =>
   task.dueDate ? new Date(task.dueDate).getTime() : Infinity;
 
-// сначала по дедлайну, при равных датах по приоритету
+
 export const sortTasks = list =>
   [...list].sort((a, b) => {
     const ta = getDueTime(a);
@@ -32,7 +32,7 @@ export const formatDate = iso => {
   return new Date(iso).toLocaleDateString("ru-RU");
 };
 
-// создать элемент с классом и текстом (текст безопасно, через textContent)
+
 export const el = (tag, className = "", text = "") => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -40,7 +40,7 @@ export const el = (tag, className = "", text = "") => {
   return node;
 };
 
-// 1 задача, 2 задачи, 5 задач
+
 export const plural = (n, [one, few, many]) => {
   const m10 = n % 10;
   const m100 = n % 100;
