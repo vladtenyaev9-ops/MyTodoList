@@ -526,9 +526,6 @@ background-color: #bfc5cc;
   background-color: #000;
 }
 
-/* dsfvwfvsdf */
-
-/* страницы и вкладки */
 .page:not(.active) {
   display: none;
 }
@@ -539,8 +536,6 @@ background-color: #bfc5cc;
   color: #111;
   border-bottom: 1px solid #111;
 }
-
-/* Overview */
 
 .page-overview {
   margin-top: 15px;
@@ -642,7 +637,6 @@ background-color: #bfc5cc;
   margin: 0;
 }
 
-/* строка задачи на сегодня */
 .ov-row {
   display: flex;
   align-items: center;
@@ -691,7 +685,6 @@ background-color: #bfc5cc;
   border: 1px solid #ddd;
 }
 
-/* бейджи приоритета */
 .badge {
   border-radius: 999px;
   padding: 4px 12px;
@@ -711,7 +704,6 @@ background-color: #bfc5cc;
   color: #276a30;
 }
 
-/* карточка "в процессе" */
 .ov-progress {
   border-radius: 18px;
   padding: 18px;
@@ -765,7 +757,6 @@ background-color: #bfc5cc;
   gap: 8px;
 }
 
-/* события */
 .ov-event {
   display: flex;
   gap: 14px;
@@ -819,7 +810,6 @@ background-color: #bfc5cc;
   background: #d9534f;
 }
 
-/* неделя */
 .ov-week {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -867,7 +857,6 @@ background-color: #bfc5cc;
   background: #fff;
 }
 
-/* модалка */
 .modal label {
   display: flex;
   flex-direction: column;
@@ -903,7 +892,6 @@ background-color: #bfc5cc;
   }
 }
 
-/* Responsive layout */
 html,
 body {
   min-height: 100%;
