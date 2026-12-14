@@ -6,11 +6,9 @@ export { toDateStr };
 
 export const getTodayStr = () => toDateStr(new Date());
 
-// события, которые выпадают на день (с учётом повторов)
 export const eventsOn = date =>
   events.filter(e => occursOn(e.date, e.repeat, date));
 
-// задачи, поставленные в план на день
 export const getPlannedFor = date =>
   tasks.filter(t => t.plannedDate === date && t.status !== "done");
 
@@ -27,7 +25,6 @@ export const getOverdueDays = task => {
   return Math.max(0, Math.round(diff / 86400000));
 };
 
-// выполнено за последние 7 дней
 export const getDoneThisWeek = () =>
   tasks.filter(
     t =>
@@ -36,14 +33,12 @@ export const getDoneThisWeek = () =>
       Date.now() - new Date(t.completedAt).getTime() < 7 * 86400000,
   );
 
-// сколько "дел" в этот день (для точек под днём)
 export const countForDate = date =>
   eventsOn(date).length +
   tasks.filter(
     t => t.status !== "done" && (t.plannedDate === date || t.dueDate === date),
   ).length;
 
-// всё, что нужно для плана дня по часам
 export const getDayBlocks = date => {
   const blocks = [];
   const unscheduled = [];
@@ -82,7 +77,6 @@ export const getDayBlocks = date => {
       }
     });
 
-  // сколько минут запланировано (выполненное не считаем)
   const total =
     blocks.filter(b => !b.done).reduce((sum, b) => sum + (b.end - b.start), 0) +
     unscheduled.reduce((sum, t) => sum + (t.estimate || 0), 0);
