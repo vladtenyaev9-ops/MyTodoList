@@ -8,7 +8,6 @@ export const initBurger = () => {
 
   sidebar.id = "sidebar";
 
-  // верхняя панель с бургером
   const topbar = document.createElement("header");
   topbar.className = "topbar";
   topbar.innerHTML = `
@@ -20,11 +19,9 @@ export const initBurger = () => {
   `;
   const burger = topbar.querySelector(".burger");
 
-  // затемнение
   const backdrop = document.createElement("div");
   backdrop.className = "backdrop";
 
-  // крестик внутри меню
   const closeBtn = document.createElement("button");
   closeBtn.className = "sidebar__close";
   closeBtn.type = "button";
@@ -49,12 +46,10 @@ export const initBurger = () => {
     if (e.key === "Escape") setOpen(false);
   });
 
-  // выбрал вкладку в меню, оно закрылось
   sidebar.addEventListener("click", e => {
     if (e.target.closest(".dashboard__item")) setOpen(false);
   });
 
-  // на мобильном вкладки лежат в меню, на десктопе возвращаются в шапку
   const placeTabs = () => {
     if (MOBILE.matches) logo.after(tabs);
     else nav.prepend(tabs);
