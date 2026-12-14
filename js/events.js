@@ -27,7 +27,6 @@ export const updateEvent = (id, changes) => {
   saveEvents();
 };
 
-// у повторяющегося события удаляется вся серия
 export const deleteEvent = id => {
   const index = events.findIndex(e => e.id === id);
   if (index === -1) return;
