@@ -13,12 +13,10 @@ export const initTabs = () => {
     tab.addEventListener("click", () => showPage(tab.dataset.page));
   });
 
-  // кнопки-ссылки "Все задачи", "Открыть доску"
   document.querySelectorAll("[data-goto]").forEach(btn => {
     btn.addEventListener("click", () => showPage(btn.dataset.goto));
   });
 
-  // открываем последнюю страницу, если она ещё существует
   const saved = localStorage.getItem("page");
   const exists = saved && document.querySelector(`.page[data-page="${saved}"]`);
   showPage(exists ? saved : "overview");
