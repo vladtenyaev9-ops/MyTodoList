@@ -35,7 +35,6 @@ let uid = null;
 let stopListening = null;
 let timer = null;
 
-// отправить локальные данные в облако (с паузой, чтобы не слать на каждый клик)
 const push = () => {
   if (!uid) return;
   clearTimeout(timer);
@@ -47,29 +46,27 @@ const push = () => {
   }, 600);
 };
 
-// любое сохранение в storage.js вызывает push
 setSyncHook(push);
 
-// слушаем облако: если на другом устройстве что-то изменили, получаем тут
 const startSync = () => {
   stopListening = onSnapshot(
     doc(db, "users", uid),
     snap => {
-      if (snap.metadata.hasPendingWrites) return; // это наша собственная запись
+      if (snap.metadata.hasPendingWrites) return; 
 
       const remote = snap.data();
       if (!remote) {
-        push(); // в облаке пусто: загружаем то, что есть на устройстве
+        push(); 
         return;
       }
 
       const remoteTime = Number(remote.updatedAt) || 0;
       const local = getUpdatedAt();
       if (remoteTime > local) {
-        replaceAll(remote, remoteTime); // в облаке новее
+        replaceAll(remote, remoteTime); 
         renderAll();
       } else if (remoteTime < local) {
-        push(); // на устройстве новее
+        push(); 
       }
     },
     err => console.error("Ошибка синхронизации:", err.code || err),
@@ -87,7 +84,7 @@ export const signIn = (email, password) =>
 
 export const logOut = async () => {
   await signOut(auth);
-  replaceAll({}, 0); // чистим данные на этом устройстве (в облаке они остаются)
+  replaceAll({}, 0); 
   renderAll();
 };
 
