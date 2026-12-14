@@ -25,13 +25,11 @@ document
 renderAll();
 initAuth();
 
-// раз в минуту двигаем красную линию "сейчас"
 setInterval(() => {
   renderOverview();
   renderCalendar();
 }, 60000);
 
-// превращаем сайт в устанавливаемое приложение
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
 }
