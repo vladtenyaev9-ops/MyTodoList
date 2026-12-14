@@ -6,10 +6,9 @@ import { openTaskModal, openEventModal } from "./modal.js";
 
 const $ = selector => document.querySelector(selector);
 
-const HOUR_H = 56; // высота одного часа на шкале, px
+const HOUR_H = 56; 
 const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
-// если в index.html ещё нет страницы календаря, просто ничего не делаем
 const ready = Boolean($(".cal-grid"));
 
 let selected = getTodayStr();
@@ -25,7 +24,6 @@ const fmtMin = min => {
 
 const priorityKey = priority => (priority || "middle").toLowerCase();
 
-// ---------- сетка месяца ----------
 const renderMonth = () => {
   $(".cal-title").textContent = `${MONTHS[viewMonth]} ${viewYear}`;
 
@@ -33,7 +31,7 @@ const renderMonth = () => {
   grid.innerHTML = "";
 
   const first = new Date(viewYear, viewMonth, 1);
-  const offset = (first.getDay() + 6) % 7; // сколько клеток до понедельника
+  const offset = (first.getDay() + 6) % 7; 
   const today = getTodayStr();
 
   for (let i = 0; i < 42; i++) {
@@ -60,7 +58,6 @@ const renderMonth = () => {
   }
 };
 
-// ---------- план дня по часам ----------
 const renderDay = () => {
   const title = parseDate(selected).toLocaleDateString("ru-RU", {
     weekday: "long",
@@ -79,7 +76,6 @@ const renderDay = () => {
       ? "День свободен"
       : `Запланировано: ${fmtMin(total)}${overloaded ? " · день перегружен" : ""}`;
 
-  // задачи без времени
   const unBox = $(".cal-unscheduled");
   unBox.innerHTML = "";
   if (unscheduled.length) {
@@ -94,7 +90,6 @@ const renderDay = () => {
     unBox.append(chips);
   }
 
-  // шкала: по умолчанию 8:00-22:00, расширяется, если дела выходят за рамки
   const laid = assignLanes(blocks);
   const startH = Math.min(8, ...laid.map(b => Math.floor(b.start / 60)));
   const endH = Math.min(24, Math.max(22, ...laid.map(b => Math.ceil(b.end / 60))));
@@ -113,7 +108,6 @@ const renderDay = () => {
 
   const area = el("div", "cal-blocks");
 
-  // клик по свободному месту создаёт дело на это время (шаг 30 минут)
   area.addEventListener("click", e => {
     if (e.target !== area) return;
     const y = e.clientY - area.getBoundingClientRect().top;
@@ -148,7 +142,6 @@ const renderDay = () => {
 
   timeline.append(area);
 
-  // красная линия "сейчас"
   if (selected === getTodayStr()) {
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
@@ -166,7 +159,6 @@ export const renderCalendar = () => {
   renderDay();
 };
 
-// ---------- кнопки (вешаем один раз) ----------
 const shiftMonth = delta => {
   const d = new Date(viewYear, viewMonth + delta, 1);
   viewYear = d.getFullYear();
