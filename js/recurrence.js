@@ -8,7 +8,6 @@ export const REPEAT_OPTIONS = [
   ["monthly", "Раз в месяц"],
 ];
 
-// выпадает ли повторяющийся элемент (начало start) на день date
 export const occursOn = (start, repeat, date) => {
   if (!start || date < start) return false;
 
@@ -16,7 +15,7 @@ export const occursOn = (start, repeat, date) => {
     case "daily":
       return true;
     case "weekdays": {
-      const wd = parseDate(date).getDay(); // 0 = воскресенье
+      const wd = parseDate(date).getDay(); 
       return wd >= 1 && wd <= 5;
     }
     case "weekly":
@@ -28,7 +27,6 @@ export const occursOn = (start, repeat, date) => {
   }
 };
 
-// следующая дата повтора строго после from
 export const nextOccurrence = (repeat, from) => {
   switch (repeat) {
     case "daily":
