@@ -1,4 +1,4 @@
-/* ===== Календарь и план дня ===== */
+
 .cal-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -43,7 +43,6 @@
   font-weight: 600;
 }
 
-/* сетка */
 .cal-weekdays,
 .cal-grid {
   display: grid;
@@ -99,7 +98,6 @@
   background: #fff;
 }
 
-/* день */
 .cal-day-head {
   display: flex;
   justify-content: space-between;
@@ -144,7 +142,6 @@
   cursor: pointer;
 }
 
-/* шкала часов */
 .cal-timeline {
   position: relative;
   margin-top: 20px;
@@ -206,7 +203,6 @@
   text-decoration: line-through;
 }
 
-/* цвета приоритета */
 .p-high {
   background: #fdeceb;
 }
@@ -237,7 +233,6 @@
   background: #d9534f;
 }
 
-/* модальное окно: подсказка и кнопка удаления */
 .modal-hint {
   color: #999;
   font-size: 12px;
